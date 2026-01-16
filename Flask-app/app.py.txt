@@ -1,0 +1,46 @@
+from flask import Flask, render_template, request
+import joblib
+import numpy as np
+
+app = Flask(__name__)
+
+# load model files
+model = joblib.load("model/rf_model.save")
+scaler = joblib.load("model/scaler.save")
+label_encoder = joblib.load("model/label_encoder.save")
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    temperature = float(request.form["temperature"])
+    humidity = float(request.form["humidity"])
+    pressure = float(request.form["pressure"])
+    wind_speed = float(request.form["wind_speed"])
+    wind_direction = float(request.form["wind_direction"])
+
+    input_data = np.array([[temperature, humidity, pressure, wind_speed, wind_direction]])
+    input_scaled = scaler.transform(input_data)
+
+    prediction = model.predict(input_scaled)
+    category = label_encoder.inverse_transform(prediction)[0]
+
+    category_class = "good"
+    if category.lower() == "moderate":
+        category_class = "moderate"
+    elif category.lower() == "unhealthy":
+        category_class = "unhealthy"
+    elif category.lower() == "hazardous":
+        category_class = "hazardous"
+
+    return render_template(
+        "prediction.html",
+        aqi=prediction[0],
+        category=category,
+        category_class=category_class
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)

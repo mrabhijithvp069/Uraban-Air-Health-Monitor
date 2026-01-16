@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AQI Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .aqi-value {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .category {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .good { background-color: #4CAF50; }
+        .moderate { background-color: #FF9800; }
+        .unhealthy { background-color: #F44336; }
+        .hazardous { background-color: #6A1B9A; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Air Quality Prediction Result</h1>
+        <p class="aqi-value">AQI: {{ aqi }}</p>
+        <p class="category {{ category_class }}">{{ category }}</p>
+        <a href="/">Go Back</a>
+    </div>
+</body>
+</html>

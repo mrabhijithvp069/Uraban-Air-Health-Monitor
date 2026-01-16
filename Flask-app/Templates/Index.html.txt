@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Urban Air Health Monitor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("https://images.pexels.com/photos/30531486/pexels-photo-30531486.jpeg");
+            background-size: cover;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f4f4f4;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                width: 90%;
+            }
+        }
+        .aqi-legend {
+    max-width: 420px;
+    margin: 20px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.aqi-legend h3 {
+    margin-bottom: 10px;
+}
+
+.legend-item {
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+.good { background-color: #4CAF50; }
+.moderate { background-color: #FF9800; }
+.unhealthy { background-color: #F44336; }
+.hazardous { background-color: #6A1B9A; }
+    </style>
+</head>
+<body>
+
+    <h1>Urban Air Health Monitor</h1>
+    <form action="/predict" method="POST">
+        <label for="temperature">Temperature (°C):</label>
+        <input type="number" id="temperature" name="temperature" step="0.1" required>
+
+        <label for="humidity">Humidity (%):</label>
+        <input type="number" id="humidity" name="humidity" step="0.1" required>
+
+        <label for="pressure">Pressure (hPa):</label>
+        <input type="number" id="pressure" name="pressure" step="0.1" required>
+
+        <label for="wind_speed">Wind Speed (m/s):</label>
+        <input type="number" id="wind_speed" name="wind_speed" step="0.1" required>
+
+        <label for="wind_direction">Wind Direction (°):</label>
+        <input type="number" id="wind_direction" name="wind_direction" step="1" required>
+
+        <button type="submit">Predict AQI</button>
+    </form>
+    <div class="aqi-legend">
+    <h3>AQI Legend</h3>
+    <div class="legend-item good">Good (0 – 50)</div>
+    <div class="legend-item moderate">Moderate (51 – 100)</div>
+    <div class="legend-item unhealthy">Unhealthy (101 – 200)</div>
+    <div class="legend-item hazardous">Hazardous (201+)</div>
+    </div>
+
+</body>
+</html>
